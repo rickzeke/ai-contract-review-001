@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI合同审查工具(国内版) - 智能合同审查，风险提示</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-file-contract me-2"></i>
+                <strong>AI合同审查工具</strong>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-home"></i> 首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features"><i class="fas fa-star"></i> 功能</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#templates"><i class="fas fa-file-alt"></i> 模板库</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pricing"><i class="fas fa-tag"></i> 定价</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#settingsModal">
+                            <i class="fas fa-cog"></i> 设置
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">智能合同审查，<span class="text-primary">规避风险</span></h1>
+                    <p class="lead mb-4">
+                        专为中小企业设计的AI合同审查工具，快速检查合同格式、识别潜在风险、生成审查报告。支持PDF、Word、图片上传，集成国内AI模型，安全可靠。
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#upload-section" class="btn btn-primary btn-lg px-4">
+                            <i class="fas fa-upload me-2"></i>立即上传合同
+                        </a>
+                        <a href="#demo" class="btn btn-outline-primary btn-lg px-4">
+                            <i class="fas fa-play-circle me-2"></i>观看演示
+                        </a>
+                    </div>
+                    <div class="mt-4 text-muted">
+                        <small><i class="fas fa-shield-alt me-1"></i> 免责声明：本工具仅提供技术辅助，不构成法律建议。</small>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         class="img-fluid rounded shadow" alt="合同审查">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section id="upload-section" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5"><i class="fas fa-cloud-upload-alt me-2"></i>上传合同文件</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <!-- File Upload Card -->
+                    <div class="card shadow border-0">
+                        <div class="card-body p-5">
+                            <div class="text-center mb-4">
+                                <div class="upload-area border-2 border-dashed rounded-3 p-5" id="drop-area">
+                                    <i class="fas fa-file-upload fa-4x text-muted mb-3"></i>
+                                    <h4>拖放文件到此处，或点击选择</h4>
+                                    <p class="text-muted">支持 PDF, Word (.docx), 图片 (.jpg, .png, .jpeg)</p>
+                                    <input type="file" id="file-input" class="d-none" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+                                    <button class="btn btn-primary mt-3" id="browse-btn">
+                                        <i class="fas fa-folder-open me-2"></i>选择文件
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- API Key Input -->
+                            <div class="mb-4">
+                                <label for="api-key" class="form-label">
+                                    <i class="fas fa-key me-2"></i>AI API 密钥（可选）
+                                </label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="api-key" 
+                                           placeholder="请输入文心一言/通义等国内AI API密钥，若不填写则使用本地规则引擎">
+                                    <button class="btn btn-outline-secondary" type="button" id="toggle-key">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="form-text">
+                                    获取API密钥：
+                                    <a href="https://cloud.baidu.com/product/wenxin" target="_blank">百度文心一言</a> |
+                                    <a href="https://dashscope.aliyun.com/" target="_blank">阿里通义千问</a>
+                                </div>
+                            </div>
+
+                            <!-- Options -->
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label"><i class="fas fa-cog me-2"></i>审查模式</label>
+                                    <select class="form-select" id="review-mode">
+                                        <option value="fast">快速审查（仅格式检查）</option>
+                                        <option value="standard" selected>标准审查（格式+风险提示）</option>
+                                        <option value="deep">深度审查（格式+风险+条款比对）</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label"><i class="fas fa-file-export me-2"></i>输出格式</label>
+                                    <select class="form-select" id="output-format">
+                                        <option value="html">网页报告</option>
+                                        <option value="pdf" selected>PDF文档</option>
+                                        <option value="word">Word文档</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Start Review Button -->
+                            <div class="text-center">
+                                <button class="btn btn-success btn-lg px-5" id="start-review" disabled>
+                                    <i class="fas fa-play me-2"></i>开始审查
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Section (hidden by default) -->
+                    <div class="card shadow border-0 mt-4 d-none" id="progress-card">
+                        <div class="card-body p-4">
+                            <h5 class="card-title mb-3">
+                                <i class="fas fa-spinner fa-spin me-2"></i>正在审查合同...
+                            </h5>
+                            <div class="progress mb-3">
+                                <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                     role="progressbar" id="review-progress" style="width: 0%"></div>
+                            </div>
+                            <p class="text-muted mb-0" id="progress-text">正在初始化...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section (hidden initially) -->
+    <section id="results-section" class="py-5 bg-light d-none">
+        <div class="container">
+            <h2 class="text-center mb-5"><i class="fas fa-chart-bar me-2"></i>审查结果</h2>
+            
+            <!-- Risk Summary -->
+            <div class="row mb-4">
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <h1 class="display-4 text-primary" id="risk-score">0</h1>
+                            <p class="card-text">风险评分</p>
+                            <small class="text-muted">0-100，越低越好</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <h1 class="display-4 text-success" id="format-issues">0</h1>
+                            <p class="card-text">格式问题</p>
+                            <small class="text-muted">已发现的问题数</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <h1 class="display-4 text-warning" id="risk-items">0</h1>
+                            <p class="card-text">风险条款</p>
+                            <small class="text-muted">需关注的风险点</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <h1 class="display-4 text-info" id="suggestions">0</h1>
+                            <p class="card-text">修改建议</p>
+                            <small class="text-muted">提供的建议数</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Results -->
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Format Issues -->
+                    <div class="card shadow border-0 mb-4">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>格式检查结果</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="format-results">
+                                <p class="text-muted">未发现格式问题。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Risk Analysis -->
+                    <div class="card shadow border-0 mb-4">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0"><i class="fas fa-radiation me-2"></i>风险分析</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="risk-results">
+                                <p class="text-muted">未发现风险条款。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Suggestions -->
+                    <div class="card shadow border-0">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0"><i class="fas fa-robot me-2"></i>AI修改建议</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="ai-suggestions">
+                                <p class="text-muted">启用AI API可获得智能建议。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <!-- Actions Panel -->
+                    <div class="card shadow border-0 mb-4">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0"><i class="fas fa-download me-2"></i>生成报告</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">下载完整的审查报告：</p>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-primary" id="download-pdf">
+                                    <i class="fas fa-file-pdf me-2"></i>PDF报告
+                                </button>
+                                <button class="btn btn-success" id="download-word">
+                                    <i class="fas fa-file-word me-2"></i>Word报告
+                                </button>
+                                <button class="btn btn-outline-primary" id="download-html">
+                                    <i class="fas fa-code me-2"></i>HTML报告
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contract Preview -->
+                    <div class="card shadow border-0 mb-4">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0"><i class="fas fa-eye me-2"></i>合同预览</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="contract-preview">
+                                <p class="text-muted">上传后显示合同摘要。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Share & Save -->
+                    <div class="card shadow border-0">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0"><i class="fas fa-share-alt me-2"></i>分享与保存</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-outline-secondary">
+                                    <i class="fas fa-save me-2"></i>保存到历史记录
+                                </button>
+                                <button class="btn btn-outline-secondary">
+                                    <i class="fas fa-share me-2"></i>分享报告链接
+                                </button>
+                                <button class="btn btn-outline-secondary" id="new-review">
+                                    <i class="fas fa-plus me-2"></i>新合同审查
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">核心功能</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-primary bg-gradient rounded-circle p-3 mb-3 mx-auto">
+                                <i class="fas fa-upload fa-2x text-white"></i>
+                            </div>
+                            <h4 class="card-title">多格式上传</h4>
+                            <p class="card-text">支持PDF、Word、图片格式，自动提取文本，无需手动输入。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-success bg-gradient rounded-circle p-3 mb-3 mx-auto">
+                                <i class="fas fa-check-circle fa-2x text-white"></i>
+                            </div>
+                            <h4 class="card-title">智能格式检查</h4>
+                            <p class="card-text">自动检查合同结构、日期格式、金额单位等，确保合同规范性。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-warning bg-gradient rounded-circle p-3 mb-3 mx-auto">
+                                <i class="fas fa-exclamation-triangle fa-2x text-white"></i>
+                            </div>
+                            <h4 class="card-title">风险提示</h4>
+                            <p class="card-text">基于规则引擎和AI分析，识别高风险条款，提供风险等级评估。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-info bg-gradient rounded-circle p-3 mb-3 mx-auto">
+                                <i class="fas fa-robot fa-2x text-white"></i>
+                            </div>
+                            <h4 class="card-title">AI智能建议</h4>
+                            <p class="card-text">集成国内AI大模型，提供条款修改建议，帮助优化合同内容。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-danger bg-gradient rounded-circle p-3 mb-3 mx-auto">
+                                <i class="fas fa-file-pdf fa-2x text-white"></i>
+                            </div>
+                            <h4 class="card-title">报告生成</h4>
+                            <p class="card-text">一键生成PDF/Word/HTML格式审查报告，便于存档和分享。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-secondary bg-gradient rounded-circle p-3 mb-3 mx-auto">
+                                <i class="fas fa-database fa-2x text-white"></i>
+                            </div>
+                            <h4 class="card-title">模板库</h4>
+                            <p class="card-text">提供常见合同模板，支持条款比对，快速生成标准合同。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-3">
+                        <i class="fas fa-file-contract me-2"></i>AI合同审查工具
+                    </h4>
+                    <p>专为国内中小企业设计的智能合同审查工具，帮助您快速识别合同风险，提升合同质量。</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-3">产品</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#features" class="text-white-50 text-decoration-none">功能</a></li>
+                        <li><a href="#pricing" class="text-white-50 text-decoration-none">定价</a></li>
+                        <li><a href="#templates" class="text-white-50 text-decoration-none">模板库</a></li>
+                        <li><a href="#demo" class="text-white-50 text-decoration-none">演示</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-3">支持</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50 text-decoration-none">帮助中心</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">常见问题</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">联系我们</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">API文档</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">免责声明</h5>
+                    <p class="small text-white-50">
+                        本工具仅提供技术辅助和参考意见，不构成法律建议。对于因使用本工具产生的任何后果，开发者不承担法律责任。重大合同请咨询专业律师。
+                    </p>
+                    <p class="small text-white-50 mt-3">
+                        &copy; 2023 AI合同审查工具. 保留所有权利。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Settings Modal -->
+    <div class="modal fade" id="settingsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-cog me-2"></i>设置</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">默认审查模式</label>
+                        <select class="form-select">
+                            <option value="fast">快速审查</option>
+                            <option value="standard" selected>标准审查</option>
+                            <option value="deep">深度审查</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">默认输出格式</label>
+                        <select class="form-select">
+                            <option value="html">网页报告</option>
+                            <option value="pdf" selected>PDF文档</option>
+                            <option value="word">Word文档</option>
+                        </select>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="auto-save">
+                        <label class="form-check-label" for="auto-save">
+                            自动保存历史记录
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="dark-mode">
+                        <label class="form-check-label" for="dark-mode">
+                            深色模式
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary">保存设置</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Dependencies -->
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- PDF.js for PDF rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <!-- Mammoth.js for Word docs -->
+    <script src="https://unpkg.com/mammoth@1.6.0/mammoth.browser.min.js"></script>
+    <!-- Tesseract.js for OCR -->
+    <script src="https://unpkg.com/tesseract.js@4.0.2/dist/tesseract.min.js"></script>
+    <!-- jspdf for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- FileSaver.js for saving files -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

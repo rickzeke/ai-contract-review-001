@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>合同模板库 - AI合同审查工具</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        .template-card {
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        .template-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+        }
+        .template-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #4361ee;
+        }
+        .badge-template {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+        .download-btn {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-file-contract me-2"></i>
+                <strong>AI合同审查工具</strong>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home"></i> 首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#features"><i class="fas fa-star"></i> 功能</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="templates.html"><i class="fas fa-file-alt"></i> 模板库</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pricing.html"><i class="fas fa-tag"></i> 定价</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-4">合同模板库</h1>
+                    <p class="lead mb-4">
+                        提供标准化合同模板，覆盖常见业务场景。所有模板均经过法律专家审核，支持一键下载和在线编辑。
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#templates" class="btn btn-primary btn-lg px-4">
+                            <i class="fas fa-search me-2"></i>浏览模板
+                        </a>
+                        <a href="index.html" class="btn btn-outline-primary btn-lg px-4">
+                            <i class="fas fa-upload me-2"></i>上传合同审查
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <img src="https://images.unsplash.com/photo-1589571894960-20bbe2828d0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         class="img-fluid rounded shadow" alt="合同模板">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Templates Grid -->
+    <section id="templates" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">常用合同模板</h2>
+            
+            <!-- Filter Buttons -->
+            <div class="text-center mb-5">
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-outline-primary active" data-filter="all">全部模板</button>
+                    <button type="button" class="btn btn-outline-primary" data-filter="employment">劳动合同</button>
+                    <button type="button" class="btn btn-outline-primary" data-filter="service">服务协议</button>
+                    <button type="button" class="btn btn-outline-primary" data-filter="nda">保密协议</button>
+                    <button type="button" class="btn btn-outline-primary" data-filter="purchase">采购合同</button>
+                    <button type="button" class="btn btn-outline-primary" data-filter="lease">租赁合同</button>
+                </div>
+            </div>
+            
+            <!-- Templates Grid -->
+            <div class="row g-4" id="templates-grid">
+                <!-- 劳动合同模板 -->
+                <div class="col-lg-4 col-md-6 template-item" data-category="employment">
+                    <div class="card template-card border-0 shadow">
+                        <div class="card-body p-4">
+                            <div class="text-center">
+                                <div class="template-icon">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <span class="badge bg-primary badge-template">热门</span>
+                                <h4 class="card-title">劳动合同</h4>
+                                <p class="card-text text-muted">标准全日制劳动合同，包含试用期、工作时间、薪酬福利、保密条款等。</p>
+                                <div class="mb-3">
+                                    <small class="text-muted"><i class="fas fa-file-word me-1"></i> Word格式</small>
+                                    <small class="text-muted ms-3"><i class="fas fa-clock me-1"></i> 最近更新: 2024-01</small>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-primary download-btn" data-template="employment">
+                                        <i class="fas fa-download me-2"></i>下载模板
+                                    </button>
+                                    <button class="btn btn-outline-primary preview-btn" data-template="employment">
+                                        <i class="fas fa-eye me-2"></i>在线预览
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 服务协议模板 -->
+                <div class="col-lg-4 col-md-6 template-item" data-category="service">
+                    <div class="card template-card border-0 shadow">
+                        <div class="card-body p-4">
+                            <div class="text-center">
+                                <div class="template-icon">
+                                    <i class="fas fa-handshake"></i>
+                                </div>
+                                <h4 class="card-title">技术服务协议</h4>
+                                <p class="card-text text-muted">技术开发、咨询、维护等服务协议，明确服务范围、交付标准、验收流程。</p>
+                                <div class="mb-3">
+                                    <small class="text-muted"><i class="fas fa-file-word me-1"></i> Word格式</small>
+                                    <small class="text-muted ms-3"><i class="fas fa-clock me-1"></i> 最近更新: 2024-01</small>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-primary download-btn" data-template="service">
+                                        <i class="fas fa-download me-2"></i>下载模板
+                                    </button>
+                                    <button class="btn btn-outline-primary preview-btn" data-template="service">
+                                        <i class="fas fa-eye me-2"></i>在线预览
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 保密协议模板 -->
+                <div class="col-lg-4 col-md-6 template-item" data-category="nda">
+                    <div class="card template-card border-0 shadow">
+                        <div class="card-body p-4">
+                            <div class="text-center">
+                                <div class="template-icon">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <span class="badge bg-success badge-template">免费</span>
+                                <h4 class="card-title">保密协议(NDA)</h4>
+                                <p class="card-text text-muted">双方保密协议，保护商业机密和技术信息，包含保密期限、违约责任等。</p>
+                                <div class="mb-3">
+                                    <small class="text-muted"><i class="fas fa-file-word me-1"></i> Word格式</small>
+                                    <small class="text-muted ms-3"><i class="fas fa-clock me-1"></i> 最近更新: 2024-01</small>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-primary download-btn" data-template="nda">
+                                        <i class="fas fa-download me-2"></i>下载模板
+                                    </button>
+                                    <button class="btn btn-outline-primary preview-btn" data-template="nda">
+                                        <i class="fas fa-eye me-2"></i>在线预览
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 采购合同模板 -->
+                <div class="col-lg-4 col-md-6 template-item" data-category="purchase">
+                    <div class="card template-card border-0 shadow">
+                        <div class="card-body p-4">
+                            <div class="text-center">
+                                <div class="template-icon">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <h4 class="card-title">货物采购合同</h4>
+                                <p class="card-text text-muted">标准货物采购合同，包含货物描述、交付时间、质量标准、付款条件等。</p>
+                                <div class="mb-3">
+                                    <small class="text-muted"><i class="fas fa-file-word me-1"></i> Word格式</small>
+                                    <small class="text-muted ms-3"><i class="fas fa-clock me-1"></i> 最近更新: 2024-01</small>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-primary download-btn" data-template="purchase">
+                                        <i class="fas fa-download me-2"></i>下载模板
+                                    </button>
+                                    <button class="btn btn-outline-primary preview-btn" data-template="purchase">
+                                        <i class="fas fa-eye me-2"></i>在线预览
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 租赁合同模板 -->
+                <div class="col-lg-4 col-md-6 template-item" data-category="lease">
+                    <div class="card template-card border-0 shadow">
+                        <div class="card-body p-4">
+                            <div class="text-center">
+                                <div class="template-icon">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                                <span class="badge bg-warning badge-template">新</span>
+                                <h4 class="card-title">房屋租赁合同</h4>
+                                <p class="card-text text-muted">标准房屋租赁合同，包含租赁期限、租金支付、维修责任、提前解约等条款。</p>
+                                <div class="mb-3">
+                                    <small class="text-muted"><i class="fas fa-file-word me-1"></i> Word格式</small>
+                                    <small class="text-muted ms-3"><i class="fas fa-clock me-1"></i> 最近更新: 2024-02</small>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-primary download-btn" data-template="lease">
+                                        <i class="fas fa-download me-2"></i>下载模板
+                                    </button>
+                                    <button class="btn btn-outline-primary preview-btn" data-template="lease">
+                                        <i class="fas fa-eye me-2"></i>在线预览
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 咨询协议模板 -->
+                <div class="col-lg-4 col-md-6 template-item" data-category="service">
+                    <div class="card template-card border-0 shadow">
+                        <div class="card-body p-4">
+                            <div class="text-center">
+                                <div class="template-icon">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <h4 class="card-title">咨询服务协议</h4>
+                                <p class="card-text text-muted">专业咨询服务协议，明确咨询内容、交付成果、知识产权、费用结算等。</p>
+                                <div class="mb-3">
+                                    <small class="text-muted"><i class="fas fa-file-word me-1"></i> Word格式</small>
+                                    <small class="text-muted ms-3"><i class="fas fa-clock me-1"></i> 最近更新: 2024-01</small>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-primary download-btn" data-template="consulting">
+                                        <i class="fas fa-download me-2"></i>下载模板
+                                    </button>
+                                    <button class="btn btn-outline-primary preview-btn" data-template="consulting">
+                                        <i class="fas fa-eye me-2"></i>在线预览
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Use -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">如何使用模板</h2>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="text-center p-4">
+                        <div class="step-number bg-primary rounded-circle text-white d-inline-flex align-items-center justify-content-center mb-3" 
+                             style="width: 60px; height: 60px; font-size: 24px; font-weight: bold;">
+                            1
+                        </div>
+                        <h5>选择模板</h5>
+                        <p class="text-muted">根据业务需求选择合适的合同模板</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="text-center p-4">
+                        <div class="step-number bg-primary rounded-circle text-white d-inline-flex align-items-center justify-content-center mb-3" 
+                             style="width: 60px; height: 60px; font-size: 24px; font-weight: bold;">
+                            2
+                        </div>
+                        <h5>下载编辑</h5>
+                        <p class="text-muted">下载Word格式模板，使用Word进行编辑</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="text-center p-4">
+                        <div class="step-number bg-primary rounded-circle text-white d-inline-flex align-items-center justify-content-center mb-3" 
+                             style="width: 60px; height: 60px; font-size: 24px; font-weight: bold;">
+                            3
+                        </div>
+                        <h5>智能审查</h5>
+                        <p class="text-muted">上传编辑后的合同进行AI智能审查</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="text-center p-4">
+                        <div class="step-number bg-primary rounded-circle text-white d-inline-flex align-items-center justify-content-center mb-3" 
+                             style="width: 60px; height: 60px; font-size: 24px; font-weight: bold;">
+                            4
+                        </div>
+                        <h5>签署使用</h5>
+                        <p class="text-muted">根据审查建议修改后，正式签署使用</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preview Modal -->
+    <div class="modal fade" id="previewModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="previewModalTitle">模板预览</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="previewContent">
+                        <p class="text-muted">正在加载模板内容...</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                    <button type="button" class="btn btn-primary" id="downloadFromPreview">
+                        <i class="fas fa-download me-2"></i>下载模板
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-3">
+                        <i class="fas fa-file-contract me-2"></i>AI合同审查工具
+                    </h4>
+                    <p>提供标准化合同模板和智能审查服务，帮助中小企业规范合同管理。</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-3">模板分类</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50 text-decoration-none">劳动合同</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">服务协议</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">保密协议</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">采购合同</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-3">快速链接</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">合同审查</a></li>
+                        <li><a href="pricing.html" class="text-white-50 text-decoration-none">价格方案</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">使用指南</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">法律声明</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">免责声明</h5>
+                    <p class="small text-white-50">
+                        本模板库仅供参考，不构成法律建议。使用前请根据实际情况修改，重大合同建议咨询专业律师。
+                    </p>
+                    <p class="small text-white-50 mt-3">
+                        &copy; 2023 AI合同审查工具. 保留所有权利。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 模板筛选
+        document.querySelectorAll('[data-filter]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // 更新活动按钮
+                document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const items = document.querySelectorAll('.template-item');
+                
+                items.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // 模板预览
+        const previewModal = new bootstrap.Modal(document.getElementById('previewModal'));
+        let currentTemplate = '';
+        
+        document.querySelectorAll('.preview-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                currentTemplate = this.getAttribute('data-template');
+                const titleMap = {
+                    'employment': '劳动合同模板',
+                    'service': '技术服务协议模板',
+                    'nda': '保密协议(NDA)模板',
+                    'purchase': '货物采购合同模板',
+                    'lease': '房屋租赁合同模板',
+                    'consulting': '咨询服务协议模板'
+                };
+                
+                document.getElementById('previewModalTitle').textContent = titleMap[currentTemplate] || '合同模板';
+                
+                // 显示模拟内容
+                const content = `
+                    <h4>${titleMap[currentTemplate] || '合同模板'}</h4>
+                    <p>这是一个标准化的合同模板，包含以下主要条款：</p>
+                    <ol>
+                        <li><strong>合同双方信息</strong> - 甲方（委托方）和乙方（受托方）的基本信息</li>
+                        <li><strong>服务内容与范围</strong> - 明确的服务项目、交付标准和时间要求</li>
+                        <li><strong>合同期限</strong> - 合同生效日期、服务期限和终止条件</li>
+                        <li><strong>费用与支付</strong> - 服务费用、支付方式和时间节点</li>
+                        <li><strong>知识产权</strong> - 背景知识产权和项目知识产权的归属</li>
+                        <li><strong>保密义务</strong> - 保密信息的范围、保密期限和违约责任</li>
+                        <li><strong>违约责任</strong> - 违约情形、责任承担和赔偿限额</li>
+                        <li><strong>争议解决</strong> - 争议解决方式和管辖法院</li>
+                        <li><strong>其他条款</strong> - 通知送达、合同变更、法律适用等</li>
+                    </ol>
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>使用说明：</strong>下载后请根据实际情况修改【】中的内容，并删除不需要的条款。
+                    </div>
+                `;
+                
+                document.getElementById('previewContent').innerHTML = content;
+                previewModal.show();
+            });
+        });
+        
+        // 模板下载
+        document.querySelectorAll('.download-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const template = this.getAttribute('data-template');
+                const titleMap = {
+                    'employment': '劳动合同',
+                    'service': '技术服务协议',
+                    'nda': '保密协议(NDA)',
+                    'purchase': '货物采购合同',
+                    'lease': '房屋租赁合同',
+                    'consulting': '咨询服务协议'
+                };
+                
+                const templateName = titleMap[template] || '合同模板';
+                alert(`即将下载"${templateName}"模板\n\n提示：完整Word模板需升级到专业版。当前提供基础文本版本。`);
+                
+                // 创建模拟下载
+                const content = `${templateName}模板\n\n这是一份标准化的${templateName}模板，请根据实际情况修改使用。\n\n免责声明：本模板仅供参考，不构成法律建议。`;
+                const blob = new Blob([content], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${templateName}_模板.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+        });
+        
+        // 从预览模态框下载
+        document.getElementById('downloadFromPreview').addEventListener('click', function() {
+            const title = document.getElementById('previewModalTitle').textContent;
+            alert(`即将下载"${title}"\n\n提示：完整Word模板需升级到专业版。当前提供基础文本版本。`);
+            previewModal.hide();
+        });
+        
+        // 初始化显示所有模板
+        document.querySelector('[data-filter="all"]').click();
+    </script>
+</body>
+</html>
